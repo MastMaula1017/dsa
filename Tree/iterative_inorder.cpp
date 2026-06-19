@@ -1,0 +1,81 @@
+#include <iostream>
+#include <vector>
+#include <stack>
+
+using namespace std;
+
+// Definition of Tree Node
+class TreeNode {
+public:
+    int val;
+    TreeNode* left;
+    TreeNode* right;
+
+    TreeNode(int data) {
+        val = data;
+        left = NULL;
+        right = NULL;
+    }
+};
+
+class Solution {
+public:
+
+    vector<int> inorderTraversal(TreeNode* root) {
+
+        stack<TreeNode*> st;
+        TreeNode* node = root;
+        vector<int> inorder;
+        while(true) {
+            // Go left as much as possible
+            if(node != NULL) {
+                st.push(node);
+                node = node->left;
+            }
+            else {
+
+                // If stack empty, traversal finished
+                if(st.empty() == true) break;
+                // Process node
+                node = st.top();
+                st.pop();
+                inorder.push_back(node->val);
+                // Move to right subtree
+                node = node->right;
+            }
+        }
+
+        return inorder;
+    }
+};
+
+int main() {
+
+    /*
+            1
+          /   \
+         2     3
+        / \
+       4   5
+    */
+
+    TreeNode* root = new TreeNode(1);
+
+    root->left = new TreeNode(2);
+    root->right = new TreeNode(3);
+
+    root->left->left = new TreeNode(4);
+    root->left->right = new TreeNode(5);
+
+    Solution obj;
+
+    vector<int> ans = obj.inorderTraversal(root);
+
+    cout << "Inorder Traversal: ";
+
+    for(int x : ans) {
+        cout << x << " ";
+    }
+
+    return 0;
+}
