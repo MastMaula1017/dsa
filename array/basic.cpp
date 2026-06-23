@@ -153,6 +153,7 @@ void prime(vector<int> &arr)
     {
         if(arr[i] % == 0 && arr[i] % 1 == 0)
         {
+            
             cout<<prime number;
         }
     }

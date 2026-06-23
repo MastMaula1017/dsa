@@ -1,3 +1,15 @@
+//Aur har problem me pehle:
+
+Brute Force
+↓
+Pattern Identify
+↓
+Optimal Approach
+↓
+Dry Run
+↓
+Code
+
 Important Placement Insight
 
 Ab tak Arrays me tumne ye major patterns dekh liye:
