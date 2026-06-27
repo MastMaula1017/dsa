@@ -40,6 +40,21 @@ void frequencyCount(vector<int>& arr)
     }
 }
 
+class Solution {
+  public:
+    vector<int> frequencyCount(vector<int>& arr) {
+        int n = arr.size();
+
+        vector<int> freq(n, 0);
+
+        for(int i = 0; i < n; i++) {
+            freq[arr[i] - 1]++;
+        }
+
+        return freq;
+    }
+};
+
 vector<int> intersection(vector<int>& arr1,vector<int>& arr2)
 {
     int i = 0;
