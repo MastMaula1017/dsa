@@ -86,7 +86,7 @@ void leftRotateByK(vector<int>& arr, int k)
     k = k % n;
 //after every 7 rotations the array returns to its original arrangement.
 //so k = 10 % 7 = 3 will be same as 10 rotation
-    reverse(arr.begin(), arr.begin() + k);//reverse first k elements
+    reverse(arr.begin(), arr.begin() + k);//! reverse first k elements
 
     reverse(arr.begin() + k, arr.end());//reverse rest elements
 

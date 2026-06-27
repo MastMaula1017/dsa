@@ -1,3 +1,5 @@
+//arr =  {16, 17, 4, 3, 5, 2}
+//output: 17 -1 5 5 -1 -1
 #include <iostream>
 #include <vector>
 using namespace std;

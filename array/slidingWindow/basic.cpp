@@ -4,23 +4,41 @@
 // Window invalid hai?
 // → left badhao
 
+//longest substring without repeating characters
+#include <iostream>
+#include <unordered_map>
+#include <string>
+#include <algorithm>
 
-unordered_map<char,int> mp;
+using namespace std;
 
-int left = 0;
-int maxLen = 0;
-
-for(int right = 0; right < s.length(); right++)
+int lengthOfLongestSubstring(string s)
 {
-    mp[s[right]]++;
-
-    while(mp[s[right]] > 1)
+    unordered_map<char, int> mp;
+    int left = 0;
+    int maxLen = 0;
+    for (int right = 0; right < s.length(); right++)
     {
-        mp[s[left]]--;
-        left++;
+        mp[s[right]]++;
+
+        while (mp[s[right]] > 1)
+        {
+            mp[s[left]]--;
+            left++;
+        }
+        maxLen = max(maxLen, right - left + 1);
     }
 
-    maxLen = max(maxLen, right - left + 1);
+    return maxLen;
+}
+int main()
+{
+    string s;
+    cout << "Enter string: ";
+    cin >> s;
+    cout << "Length of longest substring without repeating characters: "<< lengthOfLongestSubstring(s) << endl;
+
+    return 0;
 }
 
 class Solution {
@@ -41,7 +59,7 @@ public:
         // Step 3: Window slide karo
         for(int i = k; i < nums.size(); i++)
         {
-            sum = sum - nums[i - k] + nums[i];
+            sum = sum - nums[i - k] + nums[i];//i-k outgoing last value nums[i] incoming 
 
             maxSum = max(maxSum, sum);
         }

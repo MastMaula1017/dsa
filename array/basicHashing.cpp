@@ -160,6 +160,7 @@ int maxSubArray(vector<int>& arr)
         ans.push_back(sum);
     }
 }
+//!Doubt
 //[1,2,3]
 //i-> subarray kahan se hoga, j->subarray kahan pe end hoga
 int longestSubarray(vector<int>& arr, int k)
@@ -183,7 +184,7 @@ int longestSubarray(vector<int>& arr, int k)
     return maxLen;
 }
 
-
+//!Do
 //LeaderElement
 //running max from right
 vector<int> leaders(vector<int>& arr)
@@ -208,6 +209,8 @@ vector<int> leaders(vector<int>& arr)
 
     return ans;
 }
+
+
 //postive negative and soo on 
 vector<int> rearrangeArray(vector<int>& nums)
 {

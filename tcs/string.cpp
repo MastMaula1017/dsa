@@ -117,36 +117,35 @@ int main()
 #include <iostream>
 #include <string>
 #include <algorithm>
+
 using namespace std;
-
-int main()
-{
+int main() {
+    
     string s;
-    getline(cin, s);
-
-    string word = "";
-
-    for(int i = 0; i < s.length(); i++)
+    getline(cin,s);
+    
+    string word;
+    
+    for(int i=0;i<s.length();i++)
     {
-        if(s[i] != ' ')
+        if(s[i]!= ' ')
         {
-            word += s[i];
+            word = word+ s[i];
         }
         else
         {
-            reverse(word.begin(), word.end());
-            cout << word << " ";
-            word = "";
+            reverse(word.begin(),word.end());
+            cout<<word<<" ";
+            word="";
         }
     }
-
-    // Reverse the last word
     reverse(word.begin(), word.end());
     cout << word;
-
+    
+    
     return 0;
 }
-
+//i god ice
 
 
 #include <iostream>
@@ -308,10 +307,10 @@ int main()
     {
         mp[s2[i]]--;
     }
-
+    
     for(int i = 0; i < s1.length(); i++)
     {
-        if(mp[s1[i]] != 0)
+            if(mp[s1[i]] != 0)
         {
             cout << "No";
             return 0;
